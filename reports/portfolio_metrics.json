@@ -1,0 +1,255 @@
+{
+  "venture_finance_india": {
+    "contract": {
+      "dataset_name": "startup_funding.csv",
+      "rows": 3044,
+      "columns": 10,
+      "missing_cells": 4900,
+      "missing_pct": 16.1,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_missing_columns": [
+        {
+          "column": "Remarks",
+          "missing_pct": 86.24
+        },
+        {
+          "column": "Amount in USD",
+          "missing_pct": 31.54
+        },
+        {
+          "column": "SubVertical",
+          "missing_pct": 30.75
+        },
+        {
+          "column": "City  Location",
+          "missing_pct": 5.91
+        },
+        {
+          "column": "Industry Vertical",
+          "missing_pct": 5.62
+        }
+      ],
+      "schema_pass": true,
+      "missing_required_columns": []
+    },
+    "total_deals": 3044,
+    "disclosed_deals": 2066,
+    "undisclosed_amount_pct": 32.1,
+    "total_disclosed_usd_billions": 38.07,
+    "median_ticket_usd_millions": 1.73,
+    "top_3_hub_capital_share_pct": 74.4,
+    "top_hubs": [
+      {
+        "city": "Bengaluru",
+        "deals": 590,
+        "total_usd_millions": 18513.7
+      },
+      {
+        "city": "Mumbai",
+        "deals": 406,
+        "total_usd_millions": 4939.2
+      },
+      {
+        "city": "Delhi NCR",
+        "deals": 326,
+        "total_usd_millions": 4873.7
+      },
+      {
+        "city": "Gurugram",
+        "deals": 242,
+        "total_usd_millions": 3872.4
+      },
+      {
+        "city": "Chennai",
+        "deals": 75,
+        "total_usd_millions": 718.8
+      }
+    ],
+    "top_sectors_by_deal_count": {
+      "Consumer Internet": 941,
+      "Technology": 478,
+      "eCommerce": 186,
+      "Unspecified": 171,
+      "Healthcare": 70
+    }
+  },
+  "consumer_value_analytics": {
+    "contract": {
+      "dataset_name": "dirty_retail_sales.csv",
+      "rows": 12575,
+      "columns": 11,
+      "missing_cells": 7229,
+      "missing_pct": 5.23,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_missing_columns": [
+        {
+          "column": "Discount Applied",
+          "missing_pct": 33.39
+        },
+        {
+          "column": "Item",
+          "missing_pct": 9.65
+        },
+        {
+          "column": "Price Per Unit",
+          "missing_pct": 4.84
+        },
+        {
+          "column": "Total Spent",
+          "missing_pct": 4.8
+        },
+        {
+          "column": "Quantity",
+          "missing_pct": 4.8
+        }
+      ],
+      "schema_pass": true,
+      "missing_required_columns": []
+    },
+    "raw_rows": 12575,
+    "clean_rows": 11971,
+    "row_retention_pct": 95.2,
+    "unique_customers": 25,
+    "total_clean_revenue": 1552071.0,
+    "top_segment_revenue_share_pct": 25.5,
+    "top_categories_by_revenue": {
+      "Butchers": 208118.0,
+      "Electric household essentials": 203813.5,
+      "Beverages": 197047.5,
+      "Furniture": 195310.0,
+      "Food": 194812.0
+    }
+  },
+  "macro_health_resilience": {
+    "total_rows_loaded": 350085,
+    "countries_tracked": 255,
+    "india_date_range": [
+      "2020-01-03",
+      "2023-10-23"
+    ],
+    "india_peak_7d_cases": 391280.0,
+    "india_peak_7d_cases_date": "2021-05-09",
+    "india_peak_7d_deaths": 4190.0,
+    "india_peak_7d_deaths_date": "2021-05-24",
+    "peak_case_to_death_lag_days": 15
+  },
+  "risk_survival_modeling": {
+    "contract": {
+      "dataset_name": "titanic_1M.csv (first 120k stratified audit sample)",
+      "rows": 120000,
+      "columns": 12,
+      "missing_cells": 116313,
+      "missing_pct": 8.08,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_missing_columns": [
+        {
+          "column": "Cabin",
+          "missing_pct": 76.85
+        },
+        {
+          "column": "Age",
+          "missing_pct": 19.87
+        },
+        {
+          "column": "Embarked",
+          "missing_pct": 0.2
+        }
+      ],
+      "schema_pass": true,
+      "missing_required_columns": []
+    },
+    "sample_rows": 120000,
+    "target_rate_pct": 38.06,
+    "logistic_regression": {
+      "threshold": 0.5,
+      "roc_auc": 0.8589,
+      "pr_auc": 0.8329,
+      "brier_score": 0.1383,
+      "ks_statistic": 0.5737,
+      "precision": 0.7643,
+      "recall": 0.7058,
+      "f1": 0.7339
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.5,
+      "roc_auc": 0.9399,
+      "pr_auc": 0.9241,
+      "brier_score": 0.0896,
+      "ks_statistic": 0.7324,
+      "precision": 0.8911,
+      "recall": 0.7727,
+      "f1": 0.8277
+    }
+  },
+  "sports_operations_analytics": {
+    "contract": {
+      "dataset_name": "IPL_Matches_2008_2022.csv",
+      "rows": 950,
+      "columns": 20,
+      "missing_cells": 1012,
+      "missing_pct": 5.33,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_missing_columns": [
+        {
+          "column": "method",
+          "missing_pct": 98.0
+        },
+        {
+          "column": "City",
+          "missing_pct": 5.37
+        },
+        {
+          "column": "Margin",
+          "missing_pct": 1.89
+        },
+        {
+          "column": "SuperOver",
+          "missing_pct": 0.42
+        },
+        {
+          "column": "Player_of_Match",
+          "missing_pct": 0.42
+        }
+      ],
+      "schema_pass": true,
+      "missing_required_columns": []
+    },
+    "total_matches": 950,
+    "seasons": [
+      "2007/08",
+      "2022"
+    ],
+    "toss_winner_match_win_pct": 51.69,
+    "top_franchises": [
+      {
+        "team": "Chennai Super Kings",
+        "matches": 208,
+        "win_pct": 58.2
+      },
+      {
+        "team": "Delhi Capitals",
+        "matches": 63,
+        "win_pct": 57.1
+      },
+      {
+        "team": "Mumbai Indians",
+        "matches": 231,
+        "win_pct": 56.7
+      },
+      {
+        "team": "Kolkata Knight Riders",
+        "matches": 223,
+        "win_pct": 51.1
+      },
+      {
+        "team": "Rajasthan Royals",
+        "matches": 190,
+        "win_pct": 50.5
+      }
+    ]
+  }
+}

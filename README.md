@@ -1,38 +1,59 @@
-Econ & Finance Analytics Portfolio
-=================================
+# Economics & Finance Analytics Portfolio
 
-This workspace curates hands-on, data-heavy projects that showcase how I approach questions across macroeconomics, venture finance, consumer value, risk modeling, and operational analytics. Everything is organized for hiring managers who need to evaluate economic intuition, technical rigor, and clarity of storytelling at a glance.
+Cross-domain analytics monorepo covering macroeconomics, venture finance, consumer lifecycle value, credit-style risk modeling, and operations benchmarking — backed by a shared Python package (`src/portfolio_kit/`), automated data-contract audits, consulting-grade figures, and CI checks.
 
-Value Proposition
------------------
-- **Economics-first framing:** Every project starts with the policy, capital allocation, or risk question it answers.
-- **Clean, auditable pipelines:** Reproducible Jupyter notebooks with transparent data cleaning, feature engineering, and modeling steps.
-- **Transferable insight:** The same toolset (Python, pandas, NumPy, seaborn, matplotlib, scikit-learn) is applied to multiple business contexts to highlight versatility.
+![CI](https://img.shields.io/badge/CI-pytest%20%2B%20ruff-0ea5e9)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)
 
-Featured Projects
------------------
-| Domain | Project | What it Demonstrates | Key Outputs |
-| --- | --- | --- | --- |
-| Macro & Public Policy | [Macro Health Resilience](projects/macro_health_resilience) | Connect pandemic trajectories to health-system strain and fiscal response timing. | Time-series diagnostics, scenario-ready notebook, policy commentary. |
-| Venture & Capital Allocation | [Venture Finance India](projects/venture_finance_india) | Evaluate deal flow, ticket sizes, and investor sentiment across Indian startup hubs. | Deal-cleaning pipeline, top-city insights, funding-round visuals. |
-| Consumer Finance & Loyalty | [Consumer Value Analytics](projects/consumer_value_analytics) | Turn messy POS data into actionable lifecycle value and segmentation plays. | Data quality playbook, trend deck-ready visuals, K-Means clusters. |
-| Risk & Survival Modeling | [Risk Survival Modeling](projects/risk_survival_modeling) | Mirror credit-risk workflows using a survival prediction problem. | Feature engineering, logistic regression baseline, interpretability notes. |
-| Operations Benchmarking | [Sports Operations Analytics](projects/sports_operations_analytics) | Translate sports telemetry into lessons on efficiency, scheduling, and talent bets. | Data ingestion script, win-share breakdowns, resource-allocation hooks. |
+## Portfolio at a Glance
 
-Repository Layout
------------------
-- `projects/` – Source of truth for each portfolio-ready engagement. Every project follows `data/`, `notebooks/`, and `README.md` conventions.
-- `docs/PORTFOLIO_MAP.md` – Quick crosswalk that links roles, questions, and assets for interview prep.
+See [docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md) for the latest verified output table produced directly from the raw CSVs by `scripts/run_audits.py`.
 
-How to Explore
---------------
-1. Pick a project from the table above and open its README for the business framing.
-2. Run the notebooks in the listed order; no exotic dependencies are required beyond the standard scientific Python stack.
-3. Use the talking points in `docs/PORTFOLIO_MAP.md` when tailoring the narrative to a specific employer.
+| Advisory Service Line | Project | Dataset Scale | Verified Headline Finding |
+|---|---|---|---|
+| Deals / PE & VC Advisory | [Venture Finance India](projects/venture_finance_india) | 3,044 deals | Top 3 hubs capture **74.4%** of **$38.07B** disclosed capital; **32.1%** undisclosed ticket size |
+| Customer & Growth Strategy | [Consumer Value Analytics](projects/consumer_value_analytics) | 12,575 POS rows | Cleaning retains **95.2%**; top RFM cluster drives **25.5%** of clean revenue |
+| Macro & Public Policy | [Macro Health Resilience](projects/macro_health_resilience) | 350,085 rows (255 regions) | India 7-day avg cases peaked at **391,280** (`2021-05-09`), leading deaths by **15 days** |
+| Financial Risk & Credit Modeling | [Risk Survival Modeling](projects/risk_survival_modeling) | 120,000 audit sample | `HistGradientBoosting`: **ROC-AUC 0.940**, **KS 0.732**, **Brier 0.090** vs. Logistic **0.859** |
+| Operations & Benchmarking | [Sports Operations Analytics](projects/sports_operations_analytics) | 950 IPL matches | Toss winners win **51.69%**; **Chennai Super Kings** leads win share (**58.2%**) |
 
-Future Enhancements
--------------------
-- Package repeatable helpers (data validation, plotting, feature stores) into lightweight modules.
-- Add Streamlit dashboards for live storytelling during panel interviews.
-- Layer in automated tests or validation checks for critical transformations.
+![Indian Venture Funding Concentration](reports/figures/venture_city_concentration.png)
 
+## Repository Architecture
+
+```text
+docs/
+├── EXECUTIVE_SUMMARY.md         # Auto-generated quantitative summary across all 5 datasets
+└── PORTFOLIO_MAP.md             # Role & service-line crosswalk
+projects/
+├── venture_finance_india/       # Deal tracking, canonical hub mapping, ticket-size hygiene
+├── consumer_value_analytics/    # POS remediation, RFM & K-Means customer segmentation
+├── macro_health_resilience/     # OWID time-series diagnostics & surge-to-mortality lag
+├── risk_survival_modeling/      # Credit-risk style binary scorecard (ROC/PR/KS/Brier)
+└── sports_operations_analytics/ # Win-share benchmarking & toss-effect evaluation
+src/portfolio_kit/
+├── validation.py                # Schema contract checks, null & duplicate profiling
+├── cleaning.py                  # Column normalization, Indian city aliases, USD parsing
+├── analytics.py                 # Binary risk scorecard (KS/Brier), RFM table, rolling growth
+└── plotting.py                  # Unified matplotlib/seaborn theme
+scripts/run_audits.py            # Reproducible audit & figure generator
+reports/
+├── portfolio_metrics.json       # Machine-readable verified metrics
+└── figures/                     # 5 consulting-grade charts
+tests/test_portfolio_kit.py      # Deterministic unit tests for CI
+```
+
+## Quickstart
+
+```bash
+pip install -r requirements-dev.txt
+ruff check src tests scripts
+pytest -q
+PYTHONPATH=src python scripts/run_audits.py
+```
+
+## Design Standards
+
+- **Shared, testable utilities:** Reusable validation, cleaning, and evaluation code lives in `src/portfolio_kit/` instead of being duplicated across notebooks.
+- **Data-contract discipline:** Every dataset is audited for missingness, duplicate rows, and schema conformance before modeling.
+- **Fast CI:** Unit tests validate `portfolio_kit` without needing to load the ~180 MB of raw CSV extracts on every runner.

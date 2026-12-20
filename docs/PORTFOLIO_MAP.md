@@ -1,33 +1,18 @@
 # Portfolio Map
 
-This repository collects hands-on analytics work that supports applications for roles in economics, finance, and data-driven strategy. Use this map as the single source of truth for how each project is positioned and which business questions it answers.
+Crosswalk linking each analytical engagement to target advisory service lines, datasets, notebooks, and verified artifacts.
 
-## Navigation Snapshot
+| Service Line | Project | Core Question | Verified Assets |
+|---|---|---|---|
+| Deals / PE & VC Advisory | [Venture Finance India](../projects/venture_finance_india) | Where is Indian venture capital concentrated, and how incomplete is disclosed deal reporting? | `notebooks/venture_finance_pipeline.ipynb`, `reports/figures/venture_city_concentration.png` |
+| Customer & Growth Strategy | [Consumer Value Analytics](../projects/consumer_value_analytics) | How do you audit noisy POS logs and segment customers for retention ROI? | `notebooks/retail_data_cleaning.ipynb`, `notebooks/customer_segmentation.ipynb`, `reports/figures/consumer_rfm_segments.png` |
+| Macro & Public Policy | [Macro Health Resilience](../projects/macro_health_resilience) | How long do confirmed case surges lead mortality peaks for hospital capacity sequencing? | `notebooks/macro_health_resilience.ipynb`, `reports/figures/macro_india_surge_lag.png` |
+| Financial Risk & Credit Modeling | [Risk Survival Modeling](../projects/risk_survival_modeling) | How do interpretable baselines compare against boosted trees on ROC-AUC, KS, and Brier score? | `notebooks/data_inspection.ipynb`, `notebooks/survival_model.ipynb`, `reports/figures/risk_model_scorecard.png` |
+| Operations & Benchmarking | [Sports Operations Analytics](../projects/sports_operations_analytics) | How do franchise win shares and toss advantages compare across 15 seasons? | `notebooks/ipl_data_pipeline.ipynb`, `reports/figures/sports_franchise_win_share.png` |
 
-| Domain | Project | Focus | Data Assets | Notebook(s) |
-| --- | --- | --- | --- | --- |
-| Macro & Public Policy | [Macro Health Resilience](../projects/macro_health_resilience) | Quantify the trajectory of COVID-19 cases to evaluate policy timing and health-system pressure. | `data/owid-covid-data.csv` | `notebooks/macro_health_resilience.ipynb` |
-| Venture & Capital Allocation | [Venture Finance India](../projects/venture_finance_india) | Diagnose deal flow, ticket sizes, and investor appetite within Indian startup funding rounds. | `data/startup_funding.csv` | `notebooks/venture_finance_pipeline.ipynb` |
-| Consumer Finance & Loyalty | [Consumer Value Analytics](../projects/consumer_value_analytics) | Clean messy point-of-sale data, surface growth pockets, and cluster customers for retention. | `data/dirty_retail_sales.csv` | `notebooks/retail_data_cleaning.ipynb`, `notebooks/customer_segmentation.ipynb` |
-| Risk & Survival Modeling | [Risk Survival Modeling](../projects/risk_survival_modeling) | Reframe the Titanic dataset as a binary survival/risk exercise to mirror credit default modeling. | `data/titanic_1M.csv` | `notebooks/data_inspection.ipynb`, `notebooks/survival_model.ipynb` |
-| Operations & Benchmarking | [Sports Operations Analytics](../projects/sports_operations_analytics) | Model resource allocation and competitive advantage using IPL historical match logs. | `data/IPL_Matches_2008_2022.csv`, `data/IPL_Ball_by_Ball_2008_2022.csv` | `notebooks/ipl_data_pipeline.ipynb` |
+## Shared Tooling
 
-## Storytelling Pillars
-
-1. **Economic intuition first** – Each README leads with the commercial question (policy timing, deal sourcing, consumer value, loss-given-default proxies, or operational leverage).
-2. **Transparent workflow** – Every project surfaces raw data, cleaning logic, modeling steps, and takeaways so hiring managers can audit assumptions quickly.
-3. **Re-usable building blocks** – Notebook names, directory structure, and dataset notes are standardized to reduce review friction.
-
-## Suggested Talking Points
-
-- Explain how `Macro Health Resilience` links pandemic trajectories to fiscal or healthcare capacity planning.
-- Use `Venture Finance India` to discuss capital efficiency, dry powder deployment, and geographic theses.
-- Highlight `Consumer Value Analytics` to demonstrate lifecycle value (LTV) thinking and marketing ROI discipline.
-- Position `Risk Survival Modeling` as a sandbox for credit-scoring logic (logistic regression, feature engineering, validation).
-- Reference `Sports Operations Analytics` when showcasing domain-agnostic modeling discipline and storytelling.
-
-## Next Additions
-
-- Add lightweight Streamlit dashboards that can be demoed live during interviews.
-- Capture experiment tracking or model cards for each notebook run.
-- Introduce a `Makefile` or task runner for automated data refreshes.
+- **`src/portfolio_kit/validation.py`** — Data contract audits (`profile_contract`)
+- **`src/portfolio_kit/cleaning.py`** — `normalize_columns`, `canonicalize_indian_city`, `parse_currency_usd`
+- **`src/portfolio_kit/analytics.py`** — `compute_binary_scorecard` (ROC-AUC, PR-AUC, Brier, KS), `compute_rfm_table`, `compute_rolling_growth`
+- **`scripts/run_audits.py`** — Regenerates [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md), `reports/portfolio_metrics.json`, and all 5 figures deterministically
